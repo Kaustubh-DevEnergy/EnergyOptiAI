@@ -7,7 +7,7 @@ from sklearn.linear_model import LinearRegression
 import os
 
 # --- 1. SETTINGS & STYLING ---
-st.set_page_config(page_title="EnergySelectionAI", page_icon="⚡", layout="wide")
+st.set_page_config(page_title="EnergyOptiAI", page_icon="⚡", layout="wide")
 
 BUILDING_STANDARDS = {
     "Altbau (Unrenovated)": 200,
@@ -39,7 +39,7 @@ st.sidebar.header("🔋 4. Energy Storage")
 battery_capacity = st.sidebar.slider("Battery Size (kWh)", 0, 20, 5)
 
 # --- 3. PRELIMINARY ESTIMATES ---
-st.title("⚡ EnergySelectionAI")
+st.title("⚡ EnergyOptiAI")
 st.markdown("#### Spatially-Explicit Residential Energy Optimizer")
 st.map(pd.DataFrame({'lat': [lat], 'lon': [lon]}), zoom=13)
 
