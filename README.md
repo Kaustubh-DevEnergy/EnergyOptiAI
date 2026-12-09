@@ -8,24 +8,28 @@
 
 ---
 
-### ⚠️ Project Status: Under Development
-> **Note:** This project is a work in progress. I am constantly updating the logic and adding new features as I find new inspiration and engineering ideas to integrate. Thank you for visiting!
+### 🛠️ Project Status: Active Development (`v0.2` — 24h Dispatch Prototype)
+> **Note:** This repository is actively maintained as a personal engineering sandbox. Current work focuses on expanding the 24-hour dispatch horizon into a full-year `8760h` simulation with solar-following EV charging.
 
 ---
 
 ## 🌟 Overview
-**EnergySelectionAI** is a full-stack energy modeling application designed to bridge the gap between GIS weather data and residential energy strategy. By leveraging the power of **Atlite** for climate data and **PyPSA** for mathematical optimization, the tool calculates the most cost-effective way to manage a home's energy "microgrid."
+**EnergyOptiAI** is a full-stack energy modeling application designed to bridge the gap between GIS climate data and residential energy dispatch. By leveraging **`atlite`** for spatial weather processing and **`PyPSA` (`HiGHS`)** for linear optimization, the tool calculates the least-cost hourly operating strategy for a home microgrid.
 
-It focuses on **Sector Coupling**: the intelligent synchronization of solar generation, battery storage, electric vehicle (EV) charging, and heat pump thermal demand.
+It focuses on **Residential Sector Coupling**: the intelligent synchronization of rooftop PV generation, battery energy storage (BESS), electric vehicle (EV) charging, and heat pump thermal demand.
+
+<!-- Tip: Drop a screenshot of your Streamlit dispatch plot right here once you take one:
+![EnergyOptiAI Dispatch Dashboard](assets/dashboard_preview.png)
+-->
 
 ---
 
 ## 🚀 Key Features
-* **🌍 GIS-Integrated Weather Engine:** Automatically retrieves and processes ERA5 (Copernicus) satellite data based on specific GPS coordinates.
-* **🤖 ML-Driven Performance:** Uses **Scikit-Learn (Linear Regression)** to predict real-time Heat Pump COP based on ambient temperature curves.
-* **⚖️ Linear Programming Optimizer:** Utilizes the **HiGHS solver** via **PyPSA** to determine the optimal hourly dispatch of energy for a 24-hour horizon.
-* **🏠 Dynamic Load Modeling:** Simulates household demand based on German building standards (e.g., **KfW 40/55**), resident count, and lifestyle habits.
-* **📊 Automated Financials:** Calculates Self-Sufficiency Rates (SSR), annual cost savings in Euros, and CO2 mitigation metrics.
+- **🌍 GIS-Integrated Weather Engine:** Automatically retrieves and processes ERA5 (Copernicus) satellite reanalysis data based on specific GPS coordinates.
+- **🌡️ Empirical Heat Pump Modeling:** Uses **Scikit-Learn** regression to dynamically predict real-time Heat Pump COP across ambient temperature curves.
+- **⚖️ Linear Programming Optimizer:** Utilizes the **HiGHS solver** via **PyPSA** to determine the optimal hourly dispatch of energy across a 24-hour horizon.
+- **🏠 Dynamic Load Modeling:** Simulates household electricity and thermal demand based on German building standards (**KfW 40/55**), occupant count, and usage profiles.
+- **📊 Automated Techno-Economic Metrics:** Calculates Self-Sufficiency Rates (SSR), annual electricity cost savings in Euros, and $\text{CO}_2$ mitigation.
 
 ---
 
@@ -35,30 +39,21 @@ It focuses on **Sector Coupling**: the intelligent synchronization of solar gene
 | **Language** | Python 3.x |
 | **Data Science** | Pandas, NumPy, Xarray (NetCDF processing) |
 | **Energy Modeling** | PyPSA, Atlite |
-| **Machine Learning** | Scikit-Learn |
+| **Regression / ML** | Scikit-Learn |
 | **Frontend** | Streamlit |
 | **Optimization** | HiGHS Solver |
 
 ---
 
-## 📂 Project Structure
-* `app.py`: The main Streamlit application containing the UI and the optimization logic.
-* `requirements.txt`: List of dependencies required to run the environment.
-* `.gitignore`: Configured to exclude heavy weather data files (`.nc`) and local caches.
+## ⚡ Quickstart
 
----
+```bash
+# 1. Clone the repository
+git clone [https://github.com/Kaustubh-DevEnergy/EnergyOptiAI.git](https://github.com/Kaustubh-DevEnergy/EnergyOptiAI.git)
+cd EnergyOptiAI
 
-## 📈 Roadmap (Upcoming Ideas)
-- [ ] **Smart EV Integration:** Moving from static charging to "Solar-Following" EV charging logic.
-- [ ] **8760-Hour Simulation:** Expanding from a 24-hour snapshot to a full-year seasonal analysis.
-- [ ] **ROI Module:** Adding a detailed investment vs. payback period calculator.
-- [ ] **PostgreSQL Backend:** Transitioning session data to a time-series database.
+# 2. Install dependencies
+pip install -r requirements.txt
 
----
-
-## 🤝 Contact & Visit
-If you have any questions about the engineering logic or would like to discuss the project:
-
-* **Author:** Kaustubh Jagtap
-* **Location:** Ingolstadt, Germany 🇩🇪
-* **Focus:** *Developed with a passion for the German Energiewende.*
+# 3. Launch the Streamlit dashboard
+streamlit run app.py
