@@ -1,59 +1,63 @@
 # ⚡ EnergyOptiAI
-### *Spatially-Explicit Residential Energy Optimizer & Digital Twin*
 
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=Streamlit&logoColor=white)
-![PyPSA](https://img.shields.io/badge/PyPSA-Optimization-blue?style=for-the-badge)
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
+Plan how a home with solar panels, a battery and a heat pump should use energy, hour by hour, at the lowest cost. The app combines weather data, a simple building model and linear optimisation for one day.
 
----
+Developed by **Kaustubh Jagtap** (TH Ingolstadt).
 
-### 🛠️ Project Status: Active Development (`v0.2` — 24h Dispatch Prototype)
-> **Note:** This repository is actively maintained as a personal engineering sandbox. Current work focuses on expanding the 24-hour dispatch horizon into a full-year `8760h` simulation with solar-following EV charging.
+![EnergyOptiAI dashboard](assets/dashboard.png)
 
----
+## What it does
 
-## 🌟 Overview
-**EnergyOptiAI** is a full-stack energy modeling application designed to bridge the gap between GIS climate data and residential energy dispatch. By leveraging **`atlite`** for spatial weather processing and **`PyPSA` (`HiGHS`)** for linear optimization, the tool calculates the least-cost hourly operating strategy for a home microgrid.
+- **Weather:** hourly solar and temperature data from ERA5 for any place and day, read with atlite
+- **Demand:** base load, cooking, EV charging and heat pump, for German building standards from unrenovated to KfW 40
+- **Heat pump:** hourly efficiency (COP) from outdoor temperature, using a linear regression
+- **Optimisation:** least-cost use of PV, battery and grid with PyPSA and the HiGHS solver
+- **Results:** self-sufficiency, PV used at home, savings and avoided CO₂ for the chosen day
 
-It focuses on **Residential Sector Coupling**: the intelligent synchronization of rooftop PV generation, battery energy storage (BESS), electric vehicle (EV) charging, and heat pump thermal demand.
-
-<!-- Tip: Drop a screenshot of your Streamlit dispatch plot right here once you take one:
-![EnergyOptiAI Dispatch Dashboard](assets/dashboard_preview.png)
--->
-
----
-
-## 🚀 Key Features
-- **🌍 GIS-Integrated Weather Engine:** Automatically retrieves and processes ERA5 (Copernicus) satellite reanalysis data based on specific GPS coordinates.
-- **🌡️ Empirical Heat Pump Modeling:** Uses **Scikit-Learn** regression to dynamically predict real-time Heat Pump COP across ambient temperature curves.
-- **⚖️ Linear Programming Optimizer:** Utilizes the **HiGHS solver** via **PyPSA** to determine the optimal hourly dispatch of energy across a 24-hour horizon.
-- **🏠 Dynamic Load Modeling:** Simulates household electricity and thermal demand based on German building standards (**KfW 40/55**), occupant count, and usage profiles.
-- **📊 Automated Techno-Economic Metrics:** Calculates Self-Sufficiency Rates (SSR), annual electricity cost savings in Euros, and $\text{CO}_2$ mitigation.
-
----
-
-## 🛠️ Technical Stack
-| Category | Tools |
-| :--- | :--- |
-| **Language** | Python 3.x |
-| **Data Science** | Pandas, NumPy, Xarray (NetCDF processing) |
-| **Energy Modeling** | PyPSA, Atlite |
-| **Regression / ML** | Scikit-Learn |
-| **Frontend** | Streamlit |
-| **Optimization** | HiGHS Solver |
-
----
-
-## ⚡ Quickstart
+## Run it
 
 ```bash
-# 1. Clone the repository
-git clone [https://github.com/Kaustubh-DevEnergy/EnergyOptiAI.git](https://github.com/Kaustubh-DevEnergy/EnergyOptiAI.git)
+git clone https://github.com/Kaustubh-DevEnergy/EnergyOptiAI.git
 cd EnergyOptiAI
-
-# 2. Install dependencies
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# Mac/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-
-# 3. Launch the Streamlit dashboard
 streamlit run app.py
+```
+
+The app starts with an example day, so it works without any account.
+
+### Use real weather
+
+ERA5 data comes from the Copernicus Climate Data Store:
+
+1. Create a free account at https://cds.climate.copernicus.eu and accept the ERA5 licence.
+2. Save your API key in a file named `.cdsapirc` in your home folder, as the site describes.
+3. Choose "ERA5 weather data" in the app. The first download for a place and day can take several minutes.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `app.py` | Streamlit interface |
+| `energy_model.py` | Weather, demand and optimisation |
+| `tests/` | Checks for energy balance, battery, heating and weather files |
+
+Run the tests with `pip install pytest` and then `pytest`.
+
+## Limits
+
+- It covers one day at a time. Results are not annual savings.
+- Space heating follows the daily mean temperature and a typical German heating-degree value (3,500 K·d). Hot water is not included.
+- The COP points, CO₂ factor, prices and module size are assumptions. They are listed at the top of `energy_model.py`.
+- Investment costs and battery wear are not included.
+- EV charging times are fixed and not optimised.
+
+## Next step
+
+Extend the optimisation from one day to a full year (8,760 hours) and charge the EV when the sun shines.
+
+## License
+
+[MIT](LICENSE). ERA5 data is provided by the Copernicus Climate Change Service and has its own licence.

@@ -1,8 +1,9 @@
-streamlit
-pandas
-numpy
-pypsa
-atlite
-scikit-learn
-xarray
-netCDF4
+streamlit>=1.40
+pandas>=2.2
+numpy>=1.26
+pypsa>=0.31
+atlite>=0.3
+scikit-learn>=1.4
+xarray>=2024.1
+netCDF4>=1.6
+highspy>=1.7
